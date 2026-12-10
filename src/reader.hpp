@@ -4,6 +4,7 @@
 #include <opencv2/opencv.hpp>
 #include <opencv2/barcode.hpp>
 #include <opencv2/core/types.hpp>
+#include <opencv2/imgproc.hpp>
 #include <string>
 #include <vector>
 
@@ -27,6 +28,10 @@ class Reader {
     Reader() : detector(cv::barcode::BarcodeDetector() ){}
 
     vector<cv::Point2f> getBarcodeCorners(cv::Mat &img);
+
+    cv::Rect getBarcodeRect(cv::Mat &img);
+
+    void drawRect(cv::Mat &img, cv::Rect rectangle);
 
     cv::Mat getJustBarcodeImg(cv::Mat &img); 
 
