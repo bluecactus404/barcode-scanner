@@ -28,11 +28,13 @@ class Reader {
 
     vector<cv::Point2f> getBarcodeCorners(cv::Mat &img);
 
-    cv::Mat* getJustBarcodeImg(cv::Mat &img);
+    cv::Mat getJustBarcodeImg(cv::Mat &img); 
+
+    vector<cv::Point2f> getDimensions(cv::Mat &img);
 
     cv::Mat* preprocessImage(cv::Mat img);
 
-    string getISBN(cv::Mat &img, vector<cv::Point2f> points);
+    vector<string> getISBN(cv::Mat &img);
 
     private:
     cv::barcode::BarcodeDetector detector;
