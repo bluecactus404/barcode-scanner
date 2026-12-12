@@ -1,3 +1,9 @@
+*.JPEG
+*.png
+*.MOV
+
+
+
 # Prerequisites
 *.d
 

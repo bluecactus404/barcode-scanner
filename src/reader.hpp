@@ -12,10 +12,11 @@
 using namespace std;
 
 
-struct Barcode{
+struct BarcodeObj{
     cv::Mat img;
-    string info; //actual barcode
-    vector<cv::Point2f> detection_points;
+    std::string isbn = ""; //actual barcode
+    cv::Rect rect{};
+    vector<cv::Point2f> points;
     cv::barcode::BarcodeType barcode_type;
 };
 
@@ -27,19 +28,23 @@ class Reader {
     
     Reader() : detector(cv::barcode::BarcodeDetector() ){}
 
-    vector<cv::Point2f> getBarcodeCorners(cv::Mat &img);
+    cv::Mat preprocessImage(cv::Mat &img);
 
-    cv::Rect getBarcodeRect(cv::Mat &img);
+    vector<cv::Point2f> getBarcodeCorners(cv::Mat &img);
+    cv::Rect getBarcodeRect(vector<cv::Point2f> points);
+
+    //gets dimensions of current image to make getting ISBN easier
+    vector<cv::Point2f> getDimensions(cv::Mat &img);
 
     void drawRect(cv::Mat &img, cv::Rect rectangle);
 
-    cv::Mat getJustBarcodeImg(cv::Mat &img); 
+    cv::Mat getJustBarcodeImg(cv::Mat &img, cv::Rect &crop); 
 
-    vector<cv::Point2f> getDimensions(cv::Mat &img);
+    vector<BarcodeObj> getVidBarcodes(cv::VideoCapture &cap);
 
-    cv::Mat* preprocessImage(cv::Mat img);
+    vector<string> getISBN(cv::Mat &img, vector<cv::barcode::BarcodeType> &bar_type);
 
-    vector<string> getISBN(cv::Mat &img);
+    bool getBarcodeObj(cv::Mat &img, BarcodeObj &b);
 
     private:
     cv::barcode::BarcodeDetector detector;
